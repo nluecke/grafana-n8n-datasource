@@ -219,3 +219,9 @@ Main risks and limits: execution retention (dashboard range), truncation on high
 
 - 2026-11-05 – Approved for signing. `SIGN_PLUGIN=true`; v1.0.6 (same code as v1.0.5) released with a community signature; catalog checks "Success".
 - 2026-11-06 – Published in the Grafana plugin catalog: https://grafana.com/grafana/plugins/nluecke-n8n-datasource/
+
+## Maintenance (2026-12-30)
+
+- 2026-12-30 – Ten open Dependabot PRs had piled up; `main` requires up-to-date branches, so each merge forces a new CI run for the others. – npm development and GitHub Actions updates (minor and patch) are grouped; the `npm-dev` group is merged automatically once "CI result" is green. Major versions, runtime packages, `@grafana/plugin-e2e`, GitHub Actions and the Go SDK stay manual.
+- 2026-12-30 – Dependabot does not update the Go version, and govulncheck only ran on PRs and pushes. – Weekly scheduled security scan (`security-scan.yml`).
+- 2026-12-30 – grafana-plugin-sdk-go 0.303.0 and later require Go 1.27.3. – Update held back until the plugin validator is confirmed to accept the newer Go version.
