@@ -29,6 +29,21 @@ updates:
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major']
     groups:
+      # Merged automatically once CI is green (dependabot-auto-merge.yml). Major updates fall
+      # through to the groups below or to single PRs and are merged by hand.
+      npm-dev:
+        dependency-type: 'development'
+        patterns:
+          - '*'
+        exclude-patterns:
+          # Exempt from the cooldown above, so it is reviewed by hand.
+          - '@grafana/plugin-e2e'
+          # Updated together with react and react-dom.
+          - '@types/react'
+          - '@types/react-dom'
+        update-types:
+          - 'minor'
+          - 'patch'
       unit-test:
         patterns:
           - '@testing-library/*'
@@ -64,6 +79,13 @@ updates:
     commit-message:
       prefix: 'chore(ci)'
     open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
 
   - package-ecosystem: 'gomod'
     directory: '/'
